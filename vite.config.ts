@@ -13,7 +13,7 @@ export default defineConfig({
   plugins: [
     react(),
     keycloakify({
-      accountThemeImplementation: "Single-Page",
+      accountThemeImplementation: "none",
       postBuild: async (buildContext) => {
         const { config: loadConfig } = await import("./jsx-email.config.js");
 

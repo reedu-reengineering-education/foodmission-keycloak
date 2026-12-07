@@ -9,7 +9,7 @@ type Props = {
 };
 
 // This component is used for development/Storybook
-// In production, Keycloakify uses the theme-specific KcPage components (login/KcPage.tsx, account/KcPage.tsx)
+// In production, Keycloakify uses the theme-specific KcPage components (login/KcPage.tsx)
 export default function KcPage(props: Props) {
   return <KcPageStory {...props} />;
 }
