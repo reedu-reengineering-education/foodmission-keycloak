@@ -58,6 +58,39 @@ src/
 - 🔧 Hot reload development
 - 📦 Keycloak JAR packaging
 
+## Emails
+
+Email templates live in `src/keycloak-theme/email/templates/` (built with
+[keycloakify-emails](https://github.com/timofei-iatsenko/keycloakify-emails)).
+Preview them with `npm run email`. Any Keycloak email without a template here
+falls back to Keycloak's plain base template.
+
+| Template                        | Sent when                                                                 |
+| ------------------------------- | ------------------------------------------------------------------------- |
+| `password-reset.tsx`            | User clicks "Forgot password?" on the login page                          |
+| `executeActions.tsx`            | Admin API `execute-actions-email` / `reset-password-email` (e.g. service account resets a password) |
+| `email-verification.tsx`        | Email verification (only if "Verify email" is enabled)                    |
+| `email-update-confirmation.tsx` | User changes their email address                                          |
+| `welcome.tsx`                   | User registers (sent by the welcome email listener, see below)            |
+
+Realm setup: set **Realm settings → Themes → Email theme** to
+`keycloakify-foodmission-ui` and configure SMTP under **Realm settings → Email**.
+
+### Welcome email listener
+
+Keycloak has no built-in welcome email. `welcome-email-listener/` is a small
+event listener provider that sends `welcome.ftl` on the `REGISTER` event
+(self-registration and first login through an identity provider). The Docker
+image builds it and installs it into `/opt/keycloak/providers/`.
+
+1. Enable it per realm: **Realm settings → Events → Event listeners**, add
+   `foodmission-welcome`.
+2. Optional: show a "Get Started" button by setting the app URL:
+   `KC_SPI_EVENTS_LISTENER__FOODMISSION_WELCOME__APP_URL=https://app.example.org`
+
+Build it locally with `mvn -f welcome-email-listener/pom.xml package`. Keep
+`keycloak.version` in its `pom.xml` in step with the Keycloak base image.
+
 ## Next Steps
 
 1. Set up shadcn/ui integration
