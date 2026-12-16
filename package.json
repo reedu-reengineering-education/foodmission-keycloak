@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite --config vite.config.ts",
-    "dev:keycloak": "keycloakify start-keycloak --keycloak-version 26",
+    "dev:keycloak": "mvn -B -q -f welcome-email-listener/pom.xml package && keycloakify start-keycloak --keycloak-version 26",
     "build": "vite build",
     "build:keycloak": "npm run build && keycloakify build",
     "storybook": "storybook dev -p 6006",

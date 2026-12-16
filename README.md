@@ -101,7 +101,9 @@ image builds it and installs it into `/opt/keycloak/providers/`.
 2. Optional: show a "Get Started" button by setting the app URL:
    `KC_SPI_EVENTS_LISTENER__FOODMISSION_WELCOME__APP_URL=https://app.example.org`
 
-Build it locally with `mvn -f welcome-email-listener/pom.xml package`. Keep
+`npm run dev:keycloak` builds it and loads it into the local Keycloak too
+(needs Maven). Build it on its own with
+`mvn -f welcome-email-listener/pom.xml package`. Keep
 `keycloak.version` in its `pom.xml` in step with the Keycloak base image.
 
 ## Next Steps

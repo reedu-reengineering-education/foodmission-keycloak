@@ -42,6 +42,12 @@ export default defineConfig({
     react(),
     keycloakify({
       accountThemeImplementation: "none",
+      startKeycloakOptions: {
+        // Built by `npm run dev:keycloak` before Keycloak starts.
+        extensionJars: [
+          "./welcome-email-listener/target/foodmission-welcome-email-listener.jar",
+        ],
+      },
       postBuild: async (buildContext) => {
         const { config: loadConfig } = await import("./jsx-email.config.js");
 
