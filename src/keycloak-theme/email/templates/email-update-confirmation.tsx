@@ -8,7 +8,9 @@ import {
   EmailHeading,
   EmailText,
   LinkExpiry,
+  Strong,
 } from "../components";
+import { fill, fillText, subject, t } from "../translations";
 
 interface TemplateProps extends Omit<GetTemplateProps, "plainText"> {}
 
@@ -21,38 +23,42 @@ export const templateName = "Email Update Confirmation";
 
 const { exp } = createVariablesHelper("email-update-confirmation.ftl");
 
-export const Template = ({ locale }: TemplateProps) => (
-  <EmailLayout
-    preview={`Confirm your new email address for ${exp("realmName")}`}
-    locale={locale}
-  >
-    <div className="py-8">
-      <EmailHeading>Confirm Your New Email Address</EmailHeading>
+export const Template = ({ locale }: TemplateProps) => {
+  const m = t(locale).emailUpdateConfirmation;
+  return (
+    <EmailLayout
+      preview={fillText(m.preview, { realmName: exp("realmName") })}
+      locale={locale}
+    >
+      <div className="py-8">
+        <EmailHeading>{m.heading}</EmailHeading>
 
-      <EmailText>
-        To update your{" "}
-        <strong className="text-foreground">{exp("realmName")}</strong> account
-        with the email address{" "}
-        <strong className="text-foreground">{exp("newEmail")}</strong>, click
-        the button below.
-      </EmailText>
+        <EmailText>
+          {fill(m.intro, {
+            realmName: <Strong>{exp("realmName")}</Strong>,
+            newEmail: <Strong>{exp("newEmail")}</Strong>,
+          })}
+        </EmailText>
 
-      <ActionButton href={exp("link")}>Confirm Email</ActionButton>
+        <ActionButton href={exp("link")}>{m.button}</ActionButton>
 
-      <LinkExpiry expiration={exp("linkExpirationFormatter(linkExpiration)")} />
+        <LinkExpiry
+          locale={locale}
+          expiration={exp("linkExpirationFormatter(linkExpiration)")}
+        />
 
-      <EmailFooter link={exp("link")}>
-        If you don&apos;t want to proceed with this change, just ignore this
-        message and nothing will be changed.
-      </EmailFooter>
-    </div>
-  </EmailLayout>
-);
+        <EmailFooter locale={locale} link={exp("link")}>
+          {m.footer}
+        </EmailFooter>
+      </div>
+    </EmailLayout>
+  );
+};
 
 export const getTemplate: GetTemplate = async (props) => {
   return await render(<Template {...props} />, { plainText: props.plainText });
 };
 
-export const getSubject: GetSubject = async (_props) => {
-  return "[FOODMISSION] Confirm your new email address";
+export const getSubject: GetSubject = async ({ locale }) => {
+  return subject(t(locale).emailUpdateConfirmation.subject);
 };

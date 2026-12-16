@@ -1,0 +1,59 @@
+{
+  "common": {
+    "linkExpiry": "Ce lien expirera dans {expiration}.",
+    "linkFallback": "Si le bouton ci-dessus ne fonctionne pas, copiez et collez ce lien dans votre navigateur :"
+  },
+  "requiredActions": {
+    "CONFIGURE_TOTP": "Configurer l'OTP",
+    "TERMS_AND_CONDITIONS": "Conditions générales",
+    "UPDATE_PASSWORD": "Mettre à jour le mot de passe",
+    "UPDATE_PROFILE": "Mettre à jour le profil",
+    "VERIFY_EMAIL": "Vérifier l'adresse e-mail",
+    "CONFIGURE_RECOVERY_AUTHN_CODES": "Générer des codes de récupération"
+  },
+  "passwordReset": {
+    "subject": "Réinitialisation du mot de passe",
+    "preview": "Réinitialisez votre mot de passe pour {realmName}",
+    "heading": "Réinitialisez votre mot de passe",
+    "intro": "Une demande de modification des identifiants de votre compte {realmName} vient d'être effectuée. Si vous en êtes à l'origine, cliquez sur le bouton ci-dessous pour les réinitialiser.",
+    "button": "Réinitialiser le mot de passe",
+    "footer": "Si vous ne souhaitez pas réinitialiser vos identifiants, ignorez simplement ce message ; rien ne sera modifié."
+  },
+  "emailVerification": {
+    "subject": "Vérifiez votre adresse e-mail",
+    "preview": "Vérifiez votre adresse e-mail pour {realmName}",
+    "heading": "Vérifiez votre adresse e-mail",
+    "intro": "Un compte {realmName} a été créé avec cette adresse e-mail. Si vous en êtes à l'origine, cliquez sur le bouton ci-dessous pour vérifier votre adresse e-mail.",
+    "button": "Vérifier l'adresse e-mail",
+    "footer": "Si vous n'avez pas créé ce compte, ignorez simplement ce message."
+  },
+  "emailUpdateConfirmation": {
+    "subject": "Confirmez votre nouvelle adresse e-mail",
+    "preview": "Confirmez votre nouvelle adresse e-mail pour {realmName}",
+    "heading": "Confirmez votre nouvelle adresse e-mail",
+    "intro": "Pour associer l'adresse e-mail {newEmail} à votre compte {realmName}, cliquez sur le bouton ci-dessous.",
+    "button": "Confirmer l'adresse e-mail",
+    "footer": "Si vous ne souhaitez pas effectuer cette modification, ignorez simplement ce message ; rien ne sera modifié."
+  },
+  "executeActions": {
+    "subject": "Action requise pour votre compte",
+    "preview": "Action requise pour votre compte {realmName}",
+    "passwordHeading": "Définissez un nouveau mot de passe",
+    "passwordIntro": "Votre administrateur vous demande de définir un nouveau mot de passe pour votre compte {realmName}. Cliquez sur le bouton ci-dessous pour choisir un nouveau mot de passe.",
+    "passwordButton": "Définir un nouveau mot de passe",
+    "heading": "Mettez à jour votre compte",
+    "intro": "Votre administrateur vous demande de mettre à jour votre compte {realmName} en effectuant la ou les actions suivantes :",
+    "button": "Mettre à jour le compte",
+    "footer": "Si vous n'avez pas connaissance de cette demande de votre administrateur, ignorez simplement ce message ; rien ne sera modifié."
+  },
+  "welcome": {
+    "subject": "Bienvenue sur FOODMISSION !",
+    "preview": "Bienvenue sur FOODMISSION !",
+    "heading": "Bienvenue sur FOODMISSION !",
+    "greeting": "Bonjour{name},",
+    "intro": "Merci pour votre inscription. Votre compte {realmName} a été créé et vous faites désormais partie de la communauté de science citoyenne FOODMISSION.",
+    "signIn": "Vous pouvez vous connecter à tout moment avec {email}.",
+    "button": "Commencer",
+    "footer": "Si vous ne vous êtes pas inscrit(e) sur FOODMISSION, vous pouvez ignorer ce message."
+  }
+}

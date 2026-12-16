@@ -1,0 +1,59 @@
+{
+  "common": {
+    "linkExpiry": "Deze link verloopt binnen {expiration}.",
+    "linkFallback": "Werkt de knop hierboven niet? Kopieer deze link dan en plak hem in uw browser:"
+  },
+  "requiredActions": {
+    "CONFIGURE_TOTP": "OTP instellen",
+    "TERMS_AND_CONDITIONS": "Algemene voorwaarden",
+    "UPDATE_PASSWORD": "Wachtwoord bijwerken",
+    "UPDATE_PROFILE": "Profiel bijwerken",
+    "VERIFY_EMAIL": "E-mailadres verifiëren",
+    "CONFIGURE_RECOVERY_AUTHN_CODES": "Herstelcodes genereren"
+  },
+  "passwordReset": {
+    "subject": "Wachtwoord opnieuw instellen",
+    "preview": "Stel uw wachtwoord voor {realmName} opnieuw in",
+    "heading": "Wachtwoord opnieuw instellen",
+    "intro": "Er is zojuist gevraagd om de inloggegevens van uw {realmName}-account te wijzigen. Was u dit? Klik dan op de knop hieronder om ze opnieuw in te stellen.",
+    "button": "Wachtwoord opnieuw instellen",
+    "footer": "Wilt u uw inloggegevens niet opnieuw instellen? Negeer dan dit bericht; er wordt niets gewijzigd."
+  },
+  "emailVerification": {
+    "subject": "Verifieer uw e-mailadres",
+    "preview": "Verifieer uw e-mailadres voor {realmName}",
+    "heading": "Verifieer uw e-mailadres",
+    "intro": "Er is een {realmName}-account aangemaakt met dit e-mailadres. Was u dit? Klik dan op de knop hieronder om uw e-mailadres te verifiëren.",
+    "button": "E-mailadres verifiëren",
+    "footer": "Heeft u dit account niet aangemaakt? Negeer dan dit bericht."
+  },
+  "emailUpdateConfirmation": {
+    "subject": "Bevestig uw nieuwe e-mailadres",
+    "preview": "Bevestig uw nieuwe e-mailadres voor {realmName}",
+    "heading": "Bevestig uw nieuwe e-mailadres",
+    "intro": "Klik op de knop hieronder om het e-mailadres van uw {realmName}-account te wijzigen in {newEmail}.",
+    "button": "E-mailadres bevestigen",
+    "footer": "Wilt u deze wijziging niet doorvoeren? Negeer dan dit bericht; er wordt niets gewijzigd."
+  },
+  "executeActions": {
+    "subject": "Actie vereist voor uw account",
+    "preview": "Actie vereist voor uw {realmName}-account",
+    "passwordHeading": "Stel een nieuw wachtwoord in",
+    "passwordIntro": "Uw beheerder heeft gevraagd om een nieuw wachtwoord in te stellen voor uw {realmName}-account. Klik op de knop hieronder om een nieuw wachtwoord te kiezen.",
+    "passwordButton": "Nieuw wachtwoord instellen",
+    "heading": "Werk uw account bij",
+    "intro": "Uw beheerder heeft gevraagd om uw {realmName}-account bij te werken door de volgende actie(s) uit te voeren:",
+    "button": "Account bijwerken",
+    "footer": "Weet u niet dat uw beheerder dit heeft gevraagd? Negeer dan dit bericht; er wordt niets gewijzigd."
+  },
+  "welcome": {
+    "subject": "Welkom bij FOODMISSION!",
+    "preview": "Welkom bij FOODMISSION!",
+    "heading": "Welkom bij FOODMISSION!",
+    "greeting": "Hallo{name},",
+    "intro": "Bedankt voor uw aanmelding. Uw {realmName}-account is aangemaakt en u maakt nu deel uit van de FOODMISSION-burgerwetenschapsgemeenschap.",
+    "signIn": "U kunt op elk moment inloggen met {email}.",
+    "button": "Aan de slag",
+    "footer": "Heeft u zich niet aangemeld bij FOODMISSION? Dan kunt u dit bericht negeren."
+  }
+}

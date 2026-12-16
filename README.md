@@ -76,6 +76,19 @@ falls back to Keycloak's plain base template.
 Realm setup: set **Realm settings → Themes → Email theme** to
 `keycloakify-foodmission-ui` and configure SMTP under **Realm settings → Email**.
 
+### Email translations
+
+All email text, subjects included, lives in
+`src/keycloak-theme/email/locales/<locale>.json`, one file per language
+(de, el, en, es, fr, it, nl, no, pl, sl). To fix a wording, edit the JSON file.
+Every file must have the same keys as `en.json`, or the type check fails.
+`{realmName}`-style placeholders are filled in by the templates, so keep them
+as they are, but move them wherever the language needs them.
+
+To add a language, add `<locale>.json`, register it in
+`src/keycloak-theme/email/translations.ts` and add it to `emailLocales` in
+`vite.config.ts`. Users whose language has no file get the English email.
+
 ### Welcome email listener
 
 Keycloak has no built-in welcome email. `welcome-email-listener/` is a small

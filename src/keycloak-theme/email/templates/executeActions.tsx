@@ -9,7 +9,9 @@ import {
   EmailHeading,
   EmailText,
   LinkExpiry,
+  Strong,
 } from "../components";
+import { fill, fillText, subject, t } from "../translations";
 
 interface TemplateProps extends Omit<GetTemplateProps, "plainText"> {}
 
@@ -28,61 +30,65 @@ const { exp } = createVariablesHelper("executeActions.ftl");
 const onlyPasswordUpdate =
   'requiredActions?? && requiredActions?size == 1 && requiredActions?seq_contains("UPDATE_PASSWORD")';
 
-export const Template = ({ locale }: TemplateProps) => (
-  <EmailLayout
-    preview={`Action required for your ${exp("realmName")} account`}
-    locale={locale}
-  >
-    <div className="py-8">
-      <Fm.If condition={onlyPasswordUpdate}>
-        <Fm.Then>
-          <EmailHeading>Set a New Password</EmailHeading>
+export const Template = ({ locale }: TemplateProps) => {
+  const m = t(locale).executeActions;
+  const realmName = <Strong>{exp("realmName")}</Strong>;
+  return (
+    <EmailLayout
+      preview={fillText(m.preview, { realmName: exp("realmName") })}
+      locale={locale}
+    >
+      <div className="py-8">
+        <Fm.If condition={onlyPasswordUpdate}>
+          <Fm.Then>
+            <EmailHeading>{m.passwordHeading}</EmailHeading>
 
-          <EmailText>
-            Your administrator has requested that you set a new password for
-            your <strong className="text-foreground">{exp("realmName")}</strong>{" "}
-            account. Click the button below to choose a new password.
-          </EmailText>
+            <EmailText>{fill(m.passwordIntro, { realmName })}</EmailText>
 
-          <ActionButton href={exp("link")}>Set New Password</ActionButton>
-        </Fm.Then>
-        <Fm.Else>
-          <EmailHeading>Update Your Account</EmailHeading>
+            <ActionButton href={exp("link")}>{m.passwordButton}</ActionButton>
+          </Fm.Then>
+          <Fm.Else>
+            <EmailHeading>{m.heading}</EmailHeading>
 
-          <EmailText>
-            Your administrator has requested that you update your{" "}
-            <strong className="text-foreground">{exp("realmName")}</strong>{" "}
-            account by performing the following action(s):
-          </EmailText>
+            <EmailText>{fill(m.intro, { realmName })}</EmailText>
 
-          <Fm.If condition="requiredActions??">
-            <ul className="text-foreground text-base leading-6 mb-4 pl-6">
-              <Fm.Tag name="list" attributes="requiredActions as reqActionItem">
-                <li>
-                  <Raw content={'${msg("requiredAction.${reqActionItem}")}'} />
-                </li>
-              </Fm.Tag>
-            </ul>
-          </Fm.If>
+            <Fm.If condition="requiredActions??">
+              <ul className="text-foreground text-base leading-6 mb-4 pl-6">
+                <Fm.Tag
+                  name="list"
+                  attributes="requiredActions as reqActionItem"
+                >
+                  <li>
+                    {/* Labels come from messages_<locale>.properties, see ../i18n.ts */}
+                    <Raw
+                      content={'${msg("requiredAction.${reqActionItem}")}'}
+                    />
+                  </li>
+                </Fm.Tag>
+              </ul>
+            </Fm.If>
 
-          <ActionButton href={exp("link")}>Update Account</ActionButton>
-        </Fm.Else>
-      </Fm.If>
+            <ActionButton href={exp("link")}>{m.button}</ActionButton>
+          </Fm.Else>
+        </Fm.If>
 
-      <LinkExpiry expiration={exp("linkExpirationFormatter(linkExpiration)")} />
+        <LinkExpiry
+          locale={locale}
+          expiration={exp("linkExpirationFormatter(linkExpiration)")}
+        />
 
-      <EmailFooter link={exp("link")}>
-        If you are unaware that your administrator has requested this, just
-        ignore this message and nothing will be changed.
-      </EmailFooter>
-    </div>
-  </EmailLayout>
-);
+        <EmailFooter locale={locale} link={exp("link")}>
+          {m.footer}
+        </EmailFooter>
+      </div>
+    </EmailLayout>
+  );
+};
 
 export const getTemplate: GetTemplate = async (props) => {
   return await render(<Template {...props} />, { plainText: props.plainText });
 };
 
-export const getSubject: GetSubject = async (_props) => {
-  return "[FOODMISSION] Action required for your account";
+export const getSubject: GetSubject = async ({ locale }) => {
+  return subject(t(locale).executeActions.subject);
 };

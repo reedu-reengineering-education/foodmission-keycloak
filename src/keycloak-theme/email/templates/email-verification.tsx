@@ -8,7 +8,9 @@ import {
   EmailHeading,
   EmailText,
   LinkExpiry,
+  Strong,
 } from "../components";
+import { fill, fillText, subject, t } from "../translations";
 
 interface TemplateProps extends Omit<GetTemplateProps, "plainText"> {}
 
@@ -21,36 +23,39 @@ export const templateName = "Email Verification";
 
 const { exp } = createVariablesHelper("email-verification.ftl");
 
-export const Template = ({ locale }: TemplateProps) => (
-  <EmailLayout
-    preview={`Verify your email address for ${exp("realmName")}`}
-    locale={locale}
-  >
-    <div className="py-8">
-      <EmailHeading>Verify Your Email Address</EmailHeading>
+export const Template = ({ locale }: TemplateProps) => {
+  const m = t(locale).emailVerification;
+  return (
+    <EmailLayout
+      preview={fillText(m.preview, { realmName: exp("realmName") })}
+      locale={locale}
+    >
+      <div className="py-8">
+        <EmailHeading>{m.heading}</EmailHeading>
 
-      <EmailText>
-        Someone has created a{" "}
-        <strong className="text-foreground">{exp("realmName")}</strong> account
-        with this email address. If this was you, click the button below to
-        verify your email address.
-      </EmailText>
+        <EmailText>
+          {fill(m.intro, { realmName: <Strong>{exp("realmName")}</Strong> })}
+        </EmailText>
 
-      <ActionButton href={exp("link")}>Verify Email</ActionButton>
+        <ActionButton href={exp("link")}>{m.button}</ActionButton>
 
-      <LinkExpiry expiration={exp("linkExpirationFormatter(linkExpiration)")} />
+        <LinkExpiry
+          locale={locale}
+          expiration={exp("linkExpirationFormatter(linkExpiration)")}
+        />
 
-      <EmailFooter link={exp("link")}>
-        If you didn&apos;t create this account, just ignore this message.
-      </EmailFooter>
-    </div>
-  </EmailLayout>
-);
+        <EmailFooter locale={locale} link={exp("link")}>
+          {m.footer}
+        </EmailFooter>
+      </div>
+    </EmailLayout>
+  );
+};
 
 export const getTemplate: GetTemplate = async (props) => {
   return await render(<Template {...props} />, { plainText: props.plainText });
 };
 
-export const getSubject: GetSubject = async (_props) => {
-  return "[FOODMISSION] Verify your email address";
+export const getSubject: GetSubject = async ({ locale }) => {
+  return subject(t(locale).emailVerification.subject);
 };

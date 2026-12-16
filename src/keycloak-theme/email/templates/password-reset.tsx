@@ -8,7 +8,9 @@ import {
   EmailHeading,
   EmailText,
   LinkExpiry,
+  Strong,
 } from "../components";
+import { fill, fillText, subject, t } from "../translations";
 
 interface TemplateProps extends Omit<GetTemplateProps, "plainText"> {}
 
@@ -21,37 +23,39 @@ export const templateName = "Password Reset";
 
 const { exp } = createVariablesHelper("password-reset.ftl");
 
-export const Template = ({ locale }: TemplateProps) => (
-  <EmailLayout
-    preview={`Reset your password for ${exp("realmName")}`}
-    locale={locale}
-  >
-    <div className="py-8">
-      <EmailHeading>Reset Your Password</EmailHeading>
+export const Template = ({ locale }: TemplateProps) => {
+  const m = t(locale).passwordReset;
+  return (
+    <EmailLayout
+      preview={fillText(m.preview, { realmName: exp("realmName") })}
+      locale={locale}
+    >
+      <div className="py-8">
+        <EmailHeading>{m.heading}</EmailHeading>
 
-      <EmailText>
-        Someone just requested to change your{" "}
-        <strong className="text-foreground">{exp("realmName")}</strong>{" "}
-        account&apos;s credentials. If this was you, click on the button below
-        to reset them.
-      </EmailText>
+        <EmailText>
+          {fill(m.intro, { realmName: <Strong>{exp("realmName")}</Strong> })}
+        </EmailText>
 
-      <ActionButton href={exp("link")}>Reset Password</ActionButton>
+        <ActionButton href={exp("link")}>{m.button}</ActionButton>
 
-      <LinkExpiry expiration={exp("linkExpirationFormatter(linkExpiration)")} />
+        <LinkExpiry
+          locale={locale}
+          expiration={exp("linkExpirationFormatter(linkExpiration)")}
+        />
 
-      <EmailFooter link={exp("link")}>
-        If you don&apos;t want to reset your credentials, just ignore this
-        message and nothing will be changed.
-      </EmailFooter>
-    </div>
-  </EmailLayout>
-);
+        <EmailFooter locale={locale} link={exp("link")}>
+          {m.footer}
+        </EmailFooter>
+      </div>
+    </EmailLayout>
+  );
+};
 
 export const getTemplate: GetTemplate = async (props) => {
   return await render(<Template {...props} />, { plainText: props.plainText });
 };
 
-export const getSubject: GetSubject = async (_props) => {
-  return "[FOODMISSION] Password Reset";
+export const getSubject: GetSubject = async ({ locale }) => {
+  return subject(t(locale).passwordReset.subject);
 };

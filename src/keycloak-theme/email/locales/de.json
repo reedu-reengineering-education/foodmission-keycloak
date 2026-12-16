@@ -1,0 +1,59 @@
+{
+  "common": {
+    "linkExpiry": "Dieser Link läuft in {expiration} ab.",
+    "linkFallback": "Falls die Schaltfläche oben nicht funktioniert, kopieren Sie diesen Link und fügen Sie ihn in Ihren Browser ein:"
+  },
+  "requiredActions": {
+    "CONFIGURE_TOTP": "OTP einrichten",
+    "TERMS_AND_CONDITIONS": "Nutzungsbedingungen",
+    "UPDATE_PASSWORD": "Passwort aktualisieren",
+    "UPDATE_PROFILE": "Profil aktualisieren",
+    "VERIFY_EMAIL": "E-Mail-Adresse bestätigen",
+    "CONFIGURE_RECOVERY_AUTHN_CODES": "Wiederherstellungscodes generieren"
+  },
+  "passwordReset": {
+    "subject": "Passwort zurücksetzen",
+    "preview": "Setzen Sie Ihr Passwort für {realmName} zurück",
+    "heading": "Passwort zurücksetzen",
+    "intro": "Es wurde soeben angefordert, die Zugangsdaten Ihres {realmName}-Kontos zu ändern. Wenn Sie das waren, klicken Sie auf die Schaltfläche unten, um sie zurückzusetzen.",
+    "button": "Passwort zurücksetzen",
+    "footer": "Wenn Sie Ihre Zugangsdaten nicht zurücksetzen möchten, ignorieren Sie diese Nachricht einfach. Es wird nichts geändert."
+  },
+  "emailVerification": {
+    "subject": "Bestätigen Sie Ihre E-Mail-Adresse",
+    "preview": "Bestätigen Sie Ihre E-Mail-Adresse für {realmName}",
+    "heading": "E-Mail-Adresse bestätigen",
+    "intro": "Mit dieser E-Mail-Adresse wurde ein {realmName}-Konto erstellt. Wenn Sie das waren, klicken Sie auf die Schaltfläche unten, um Ihre E-Mail-Adresse zu bestätigen.",
+    "button": "E-Mail bestätigen",
+    "footer": "Wenn Sie dieses Konto nicht erstellt haben, ignorieren Sie diese Nachricht einfach."
+  },
+  "emailUpdateConfirmation": {
+    "subject": "Bestätigen Sie Ihre neue E-Mail-Adresse",
+    "preview": "Bestätigen Sie Ihre neue E-Mail-Adresse für {realmName}",
+    "heading": "Neue E-Mail-Adresse bestätigen",
+    "intro": "Um Ihr {realmName}-Konto auf die E-Mail-Adresse {newEmail} umzustellen, klicken Sie auf die Schaltfläche unten.",
+    "button": "E-Mail bestätigen",
+    "footer": "Wenn Sie diese Änderung nicht durchführen möchten, ignorieren Sie diese Nachricht einfach. Es wird nichts geändert."
+  },
+  "executeActions": {
+    "subject": "Handlungsbedarf für Ihr Konto",
+    "preview": "Handlungsbedarf für Ihr {realmName}-Konto",
+    "passwordHeading": "Neues Passwort festlegen",
+    "passwordIntro": "Ihr Administrator hat Sie gebeten, ein neues Passwort für Ihr {realmName}-Konto festzulegen. Klicken Sie auf die Schaltfläche unten, um ein neues Passwort zu wählen.",
+    "passwordButton": "Neues Passwort festlegen",
+    "heading": "Konto aktualisieren",
+    "intro": "Ihr Administrator hat Sie gebeten, Ihr {realmName}-Konto zu aktualisieren, indem Sie folgende Aktion(en) ausführen:",
+    "button": "Konto aktualisieren",
+    "footer": "Wenn Ihnen nicht bekannt ist, dass Ihr Administrator dies angefordert hat, ignorieren Sie diese Nachricht einfach. Es wird nichts geändert."
+  },
+  "welcome": {
+    "subject": "Willkommen bei FOODMISSION!",
+    "preview": "Willkommen bei FOODMISSION!",
+    "heading": "Willkommen bei FOODMISSION!",
+    "greeting": "Hallo{name},",
+    "intro": "Vielen Dank für Ihre Registrierung. Ihr {realmName}-Konto wurde erstellt und Sie sind nun Teil der FOODMISSION Citizen-Science-Community.",
+    "signIn": "Sie können sich jederzeit mit {email} anmelden.",
+    "button": "Jetzt loslegen",
+    "footer": "Wenn Sie sich nicht bei FOODMISSION registriert haben, können Sie diese Nachricht ignorieren."
+  }
+}

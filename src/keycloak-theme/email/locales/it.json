@@ -1,0 +1,59 @@
+{
+  "common": {
+    "linkExpiry": "Questo link scadrà entro {expiration}.",
+    "linkFallback": "Se il pulsante qui sopra non funziona, copi e incolli questo link nel suo browser:"
+  },
+  "requiredActions": {
+    "CONFIGURE_TOTP": "Configura OTP",
+    "TERMS_AND_CONDITIONS": "Termini e condizioni",
+    "UPDATE_PASSWORD": "Aggiorna password",
+    "UPDATE_PROFILE": "Aggiorna profilo",
+    "VERIFY_EMAIL": "Verifica email",
+    "CONFIGURE_RECOVERY_AUTHN_CODES": "Genera codici di recupero"
+  },
+  "passwordReset": {
+    "subject": "Reimpostazione della password",
+    "preview": "Reimposti la password per {realmName}",
+    "heading": "Reimpostazione della password",
+    "intro": "È stata appena richiesta la modifica delle credenziali del suo account {realmName}. Se è stato lei, faccia clic sul pulsante qui sotto per reimpostarle.",
+    "button": "Reimposta password",
+    "footer": "Se non desidera reimpostare le sue credenziali, ignori questo messaggio e non verrà modificato nulla."
+  },
+  "emailVerification": {
+    "subject": "Verifica del suo indirizzo email",
+    "preview": "Verifichi il suo indirizzo email per {realmName}",
+    "heading": "Verifica dell'indirizzo email",
+    "intro": "È stato creato un account {realmName} con questo indirizzo email. Se è stato lei, faccia clic sul pulsante qui sotto per verificare il suo indirizzo email.",
+    "button": "Verifica email",
+    "footer": "Se non ha creato questo account, ignori questo messaggio."
+  },
+  "emailUpdateConfirmation": {
+    "subject": "Conferma del nuovo indirizzo email",
+    "preview": "Confermi il nuovo indirizzo email per {realmName}",
+    "heading": "Conferma del nuovo indirizzo email",
+    "intro": "Per aggiornare il suo account {realmName} con l'indirizzo email {newEmail}, faccia clic sul pulsante qui sotto.",
+    "button": "Conferma email",
+    "footer": "Se non desidera procedere con questa modifica, ignori questo messaggio e non verrà modificato nulla."
+  },
+  "executeActions": {
+    "subject": "Azione richiesta per il suo account",
+    "preview": "Azione richiesta per il suo account {realmName}",
+    "passwordHeading": "Imposti una nuova password",
+    "passwordIntro": "Il suo amministratore ha richiesto di impostare una nuova password per il suo account {realmName}. Faccia clic sul pulsante qui sotto per scegliere una nuova password.",
+    "passwordButton": "Imposta nuova password",
+    "heading": "Aggiornamento dell'account",
+    "intro": "Il suo amministratore ha richiesto di aggiornare il suo account {realmName} eseguendo le seguenti azioni:",
+    "button": "Aggiorna account",
+    "footer": "Se non è a conoscenza di questa richiesta da parte del suo amministratore, ignori questo messaggio e non verrà modificato nulla."
+  },
+  "welcome": {
+    "subject": "Le diamo il benvenuto in FOODMISSION!",
+    "preview": "Le diamo il benvenuto in FOODMISSION!",
+    "heading": "Le diamo il benvenuto in FOODMISSION!",
+    "greeting": "Buongiorno{name},",
+    "intro": "Grazie per la registrazione. Il suo account {realmName} è stato creato e ora fa parte della comunità di citizen science FOODMISSION.",
+    "signIn": "Può accedere in qualsiasi momento con {email}.",
+    "button": "Inizia",
+    "footer": "Se non si è registrato/a a FOODMISSION, può ignorare questo messaggio."
+  }
+}
