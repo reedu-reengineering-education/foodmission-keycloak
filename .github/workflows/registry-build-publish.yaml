@@ -3,7 +3,8 @@ name: Build and publish to Github Container Registry
 on:
   push:
     branches: [main]
-    tags: ['v*.*.*']
+    # Release tags: <keycloak-version>-r<revision>, e.g. 26.8.3-r1
+    tags: ['[0-9]+.[0-9]+.[0-9]+-r[0-9]+']
   pull_request:
     branches:
       - main
@@ -36,6 +37,31 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Read Keycloak base image
+        id: base
+        run: |
+          image=$(sed -nE 's#^FROM (quay\.io/phasetwo/phasetwo-keycloak:[^ ]+).*#\1#p' Dockerfile)
+          version=${image##*:}
+          if [ -z "$image" ]; then
+            echo "::error::Could not find the Keycloak base image in the Dockerfile"
+            exit 1
+          fi
+          echo "image=$image" >> "$GITHUB_OUTPUT"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Verify release tag matches Keycloak version
+        if: github.ref_type == 'tag'
+        env:
+          KEYCLOAK_VERSION: ${{ steps.base.outputs.version }}
+        run: |
+          case "$GITHUB_REF_NAME" in
+            "$KEYCLOAK_VERSION"-r*) ;;
+            *)
+              echo "::error::Tag $GITHUB_REF_NAME does not match the Keycloak base image $KEYCLOAK_VERSION. Expected $KEYCLOAK_VERSION-r<N>."
+              exit 1
+              ;;
+          esac
+
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
 
@@ -55,8 +81,12 @@ jobs:
             type=ref,event=branch
             type=ref,event=pr,prefix=pr-
             type=sha,prefix=sha-
-            type=raw,value=latest,enable={{is_default_branch}}
-            type=semver,pattern={{version}}
+            type=match,pattern=^(\d+\.\d+\.\d+-r\d+)$,group=1
+            type=match,pattern=^(\d+\.\d+\.\d+)-r\d+$,group=1
+            type=match,pattern=^(\d+\.\d+)\.\d+-r\d+$,group=1
+            type=raw,value=latest,enable=${{ github.ref_type == 'tag' }}
+          labels: |
+            org.opencontainers.image.base.name=${{ steps.base.outputs.image }}
 
       - name: Build and push by digest
         id: build
@@ -121,8 +151,10 @@ jobs:
             type=ref,event=branch
             type=ref,event=pr,prefix=pr-
             type=sha,prefix=sha-
-            type=raw,value=latest,enable={{is_default_branch}}
-            type=semver,pattern={{version}}
+            type=match,pattern=^(\d+\.\d+\.\d+-r\d+)$,group=1
+            type=match,pattern=^(\d+\.\d+\.\d+)-r\d+$,group=1
+            type=match,pattern=^(\d+\.\d+)\.\d+-r\d+$,group=1
+            type=raw,value=latest,enable=${{ github.ref_type == 'tag' }}
 
       - name: Create manifest list and push
         working-directory: /tmp/digests

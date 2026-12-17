@@ -36,6 +36,25 @@ npm run dev:keycloak
 
 Note: Keycloak-specific build scripts will be added in later tasks.
 
+## Releasing
+
+Releases are tagged `<keycloak-version>-r<revision>`, e.g. `26.8.3-r2`:
+
+- `<keycloak-version>` is the Keycloak base image in the [Dockerfile](Dockerfile).
+- `r<revision>` starts at `r1` for every Keycloak version and counts up with each release of that version, e.g. for theme-only changes.
+
+To release, create a GitHub release with a new tag in that format. Check the Dockerfile for the Keycloak version and the existing tags for the next revision. The tag triggers the image build, which pushes these tags to `ghcr.io`:
+
+| Tag         | Points to                                      |
+| ----------- | ---------------------------------------------- |
+| `26.8.3-r2` | This release. Never changes; pin to it.        |
+| `26.8.3`    | Latest release for Keycloak 26.8.3             |
+| `26.8`      | Latest release for Keycloak 26.8.x             |
+| `latest`    | Latest release                                 |
+| `main`      | Latest commit on `main` (not a release)        |
+
+The build fails if the tag does not match the Keycloak version in the Dockerfile.
+
 ## Project Structure
 
 ```
