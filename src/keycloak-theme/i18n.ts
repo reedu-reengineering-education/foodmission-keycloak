@@ -27,6 +27,13 @@ type MessageKey_foodmission =
 // Build the i18n hook with custom translations
 // Languages are ordered alphabetically by language code for consistency
 const { useI18n } = i18nBuilder
+  // Languages keycloakify ships no Keycloak messages for.
+  .withExtraLanguages({
+    sl: {
+      label: "Slovenščina",
+      getMessages: () => import("./i18n-messages/sl"),
+    },
+  })
   .withCustomTranslations<MessageKey_foodmission>({
     // Czech (Čeština)
     cs: {
@@ -242,6 +249,22 @@ const { useI18n } = i18nBuilder
       "footer.contact": "Contato",
       "footer.support": "Suporte",
       "footer.funding": "Financiado pela União Europeia",
+    },
+    // Slovenian (Slovenščina)
+    sl: {
+      "foodmission.title": "FOODMISSION",
+      "foodmission.welcome": "Dobrodošli v FOODMISSION",
+      "foodmission.description":
+        "Pridružite se našemu projektu državljanske znanosti za zdravo prehranjevanje in zmanjševanje odpadne hrane",
+      "foodmission.mission":
+        "Državljanom omogočiti premišljene odločitve o hrani in z znanostjo zmanjšati odpadno hrano",
+      "foodmission.tagline": "Državljanska znanost za trajnostne prehranske sisteme",
+      "footer.privacy": "Zasebnost",
+      "footer.terms": "Pogoji uporabe",
+      "footer.about": "O projektu",
+      "footer.contact": "Kontakt",
+      "footer.support": "Podpora",
+      "footer.funding": "Financira Evropska unija",
     },
     // Swedish (Svenska)
     sv: {

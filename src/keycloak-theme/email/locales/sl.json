@@ -1,0 +1,59 @@
+{
+  "common": {
+    "linkExpiry": "Povezava je veljavna {expiration}.",
+    "linkFallback": "Če zgornji gumb ne deluje, kopirajte to povezavo in jo prilepite v brskalnik:"
+  },
+  "requiredActions": {
+    "CONFIGURE_TOTP": "Nastavitev OTP",
+    "TERMS_AND_CONDITIONS": "Pogoji uporabe",
+    "UPDATE_PASSWORD": "Posodobitev gesla",
+    "UPDATE_PROFILE": "Posodobitev profila",
+    "VERIFY_EMAIL": "Potrditev e-poštnega naslova",
+    "CONFIGURE_RECOVERY_AUTHN_CODES": "Ustvarjanje obnovitvenih kod"
+  },
+  "passwordReset": {
+    "subject": "Ponastavitev gesla",
+    "preview": "Ponastavite geslo za {realmName}",
+    "heading": "Ponastavite geslo",
+    "intro": "Prejeli smo zahtevo za ponastavitev gesla za vaš uporabniški račun {realmName}. Če ste zahtevo oddali vi, kliknite spodnji gumb in nastavite novo geslo.",
+    "button": "Ponastavi geslo",
+    "footer": "Če ponastavitve gesla niste zahtevali, lahko to sporočilo prezrete. Vaše geslo bo ostalo nespremenjeno."
+  },
+  "emailVerification": {
+    "subject": "Potrdite svoj e-poštni naslov",
+    "preview": "Potrdite svoj e-poštni naslov za {realmName}",
+    "heading": "Potrdite svoj e-poštni naslov",
+    "intro": "Nekdo je s tem e-poštnim naslovom ustvaril račun {realmName}. Če ste to bili vi, kliknite spodnji gumb in potrdite svoj e-poštni naslov.",
+    "button": "Potrdi e-pošto",
+    "footer": "Če tega računa niste ustvarili vi, to sporočilo preprosto prezrite."
+  },
+  "emailUpdateConfirmation": {
+    "subject": "Potrdite nov e-poštni naslov",
+    "preview": "Potrdite nov e-poštni naslov za {realmName}",
+    "heading": "Potrdite nov e-poštni naslov",
+    "intro": "Če želite e-poštni naslov svojega računa {realmName} spremeniti v {newEmail}, kliknite spodnji gumb.",
+    "button": "Potrdi e-pošto",
+    "footer": "Če te spremembe ne želite izvesti, to sporočilo preprosto prezrite in nič se ne bo spremenilo."
+  },
+  "executeActions": {
+    "subject": "Za vaš račun je potrebno ukrepanje",
+    "preview": "Za vaš račun {realmName} je potrebno ukrepanje",
+    "passwordHeading": "Nastavite novo geslo",
+    "passwordIntro": "Skrbnik je zahteval, da za svoj račun {realmName} nastavite novo geslo. Kliknite spodnji gumb in izberite novo geslo.",
+    "passwordButton": "Nastavi novo geslo",
+    "heading": "Posodobite svoj račun",
+    "intro": "Skrbnik je zahteval, da svoj račun {realmName} posodobite z naslednjimi dejanji:",
+    "button": "Posodobi račun",
+    "footer": "Če ne veste, da je skrbnik to zahteval, to sporočilo preprosto prezrite in nič se ne bo spremenilo."
+  },
+  "welcome": {
+    "subject": "Dobrodošli v FOODMISSION!",
+    "preview": "Dobrodošli v FOODMISSION!",
+    "heading": "Dobrodošli v FOODMISSION!",
+    "greeting": "Pozdravljeni{name},",
+    "intro": "Hvala za registracijo. Vaš račun {realmName} je ustvarjen in zdaj ste del skupnosti državljanske znanosti FOODMISSION.",
+    "signIn": "Prijavite se lahko kadar koli z naslovom {email}.",
+    "button": "Začnite",
+    "footer": "Če se niste registrirali v FOODMISSION, lahko to sporočilo prezrete."
+  }
+}

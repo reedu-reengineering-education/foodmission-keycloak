@@ -1,0 +1,59 @@
+{
+  "common": {
+    "linkExpiry": "Este enlace caducará en {expiration}.",
+    "linkFallback": "Si el botón anterior no funciona, copie y pegue este enlace en su navegador:"
+  },
+  "requiredActions": {
+    "CONFIGURE_TOTP": "Configurar OTP",
+    "TERMS_AND_CONDITIONS": "Términos y condiciones",
+    "UPDATE_PASSWORD": "Actualizar contraseña",
+    "UPDATE_PROFILE": "Actualizar perfil",
+    "VERIFY_EMAIL": "Verificar correo electrónico",
+    "CONFIGURE_RECOVERY_AUTHN_CODES": "Generar códigos de recuperación"
+  },
+  "passwordReset": {
+    "subject": "Restablecer contraseña",
+    "preview": "Restablezca su contraseña de {realmName}",
+    "heading": "Restablezca su contraseña",
+    "intro": "Alguien acaba de solicitar cambiar las credenciales de su cuenta de {realmName}. Si fue usted, haga clic en el botón de abajo para restablecerlas.",
+    "button": "Restablecer contraseña",
+    "footer": "Si no desea restablecer sus credenciales, ignore este mensaje y no se realizará ningún cambio."
+  },
+  "emailVerification": {
+    "subject": "Verifique su dirección de correo electrónico",
+    "preview": "Verifique su dirección de correo electrónico para {realmName}",
+    "heading": "Verifique su dirección de correo electrónico",
+    "intro": "Alguien ha creado una cuenta de {realmName} con esta dirección de correo electrónico. Si fue usted, haga clic en el botón de abajo para verificar su dirección.",
+    "button": "Verificar correo electrónico",
+    "footer": "Si no creó esta cuenta, ignore este mensaje."
+  },
+  "emailUpdateConfirmation": {
+    "subject": "Confirme su nueva dirección de correo electrónico",
+    "preview": "Confirme su nueva dirección de correo electrónico para {realmName}",
+    "heading": "Confirme su nueva dirección de correo electrónico",
+    "intro": "Para actualizar su cuenta de {realmName} con la dirección de correo electrónico {newEmail}, haga clic en el botón de abajo.",
+    "button": "Confirmar correo electrónico",
+    "footer": "Si no desea continuar con este cambio, ignore este mensaje y no se realizará ningún cambio."
+  },
+  "executeActions": {
+    "subject": "Acción requerida para su cuenta",
+    "preview": "Acción requerida para su cuenta de {realmName}",
+    "passwordHeading": "Establezca una nueva contraseña",
+    "passwordIntro": "Su administrador ha solicitado que establezca una nueva contraseña para su cuenta de {realmName}. Haga clic en el botón de abajo para elegir una nueva contraseña.",
+    "passwordButton": "Establecer nueva contraseña",
+    "heading": "Actualice su cuenta",
+    "intro": "Su administrador ha solicitado que actualice su cuenta de {realmName} realizando las siguientes acciones:",
+    "button": "Actualizar cuenta",
+    "footer": "Si no tenía conocimiento de que su administrador lo ha solicitado, ignore este mensaje y no se realizará ningún cambio."
+  },
+  "welcome": {
+    "subject": "¡Le damos la bienvenida a FOODMISSION!",
+    "preview": "¡Le damos la bienvenida a FOODMISSION!",
+    "heading": "¡Le damos la bienvenida a FOODMISSION!",
+    "greeting": "Hola{name}:",
+    "intro": "Gracias por registrarse. Su cuenta de {realmName} se ha creado y ya forma parte de la comunidad de ciencia ciudadana FOODMISSION.",
+    "signIn": "Puede iniciar sesión en cualquier momento con {email}.",
+    "button": "Empezar",
+    "footer": "Si no se registró en FOODMISSION, puede ignorar este mensaje."
+  }
+}

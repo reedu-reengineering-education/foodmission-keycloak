@@ -1,0 +1,59 @@
+{
+  "common": {
+    "linkExpiry": "Czas ważności linku: {expiration}.",
+    "linkFallback": "Jeśli powyższy przycisk nie działa, skopiuj ten link i wklej go w przeglądarce:"
+  },
+  "requiredActions": {
+    "CONFIGURE_TOTP": "Skonfiguruj OTP",
+    "TERMS_AND_CONDITIONS": "Regulamin",
+    "UPDATE_PASSWORD": "Zaktualizuj hasło",
+    "UPDATE_PROFILE": "Zaktualizuj profil",
+    "VERIFY_EMAIL": "Zweryfikuj adres e-mail",
+    "CONFIGURE_RECOVERY_AUTHN_CODES": "Wygeneruj kody odzyskiwania"
+  },
+  "passwordReset": {
+    "subject": "Resetowanie hasła",
+    "preview": "Zresetuj hasło do konta {realmName}",
+    "heading": "Zresetuj hasło",
+    "intro": "Ktoś właśnie poprosił o zmianę danych logowania do Twojego konta {realmName}. Jeśli to Ty, kliknij przycisk poniżej, aby je zresetować.",
+    "button": "Zresetuj hasło",
+    "footer": "Jeśli nie chcesz resetować danych logowania, po prostu zignoruj tę wiadomość – nic nie zostanie zmienione."
+  },
+  "emailVerification": {
+    "subject": "Zweryfikuj swój adres e-mail",
+    "preview": "Zweryfikuj adres e-mail dla konta {realmName}",
+    "heading": "Zweryfikuj swój adres e-mail",
+    "intro": "Ktoś utworzył konto {realmName} przy użyciu tego adresu e-mail. Jeśli to Ty, kliknij przycisk poniżej, aby zweryfikować adres e-mail.",
+    "button": "Zweryfikuj e-mail",
+    "footer": "Jeśli to konto nie zostało utworzone przez Ciebie, po prostu zignoruj tę wiadomość."
+  },
+  "emailUpdateConfirmation": {
+    "subject": "Potwierdź nowy adres e-mail",
+    "preview": "Potwierdź nowy adres e-mail dla konta {realmName}",
+    "heading": "Potwierdź nowy adres e-mail",
+    "intro": "Aby zmienić adres e-mail konta {realmName} na {newEmail}, kliknij przycisk poniżej.",
+    "button": "Potwierdź e-mail",
+    "footer": "Jeśli nie chcesz wprowadzać tej zmiany, po prostu zignoruj tę wiadomość – nic nie zostanie zmienione."
+  },
+  "executeActions": {
+    "subject": "Wymagane działanie na Twoim koncie",
+    "preview": "Wymagane działanie na koncie {realmName}",
+    "passwordHeading": "Ustaw nowe hasło",
+    "passwordIntro": "Administrator poprosił o ustawienie nowego hasła do Twojego konta {realmName}. Kliknij przycisk poniżej, aby wybrać nowe hasło.",
+    "passwordButton": "Ustaw nowe hasło",
+    "heading": "Zaktualizuj swoje konto",
+    "intro": "Administrator poprosił o zaktualizowanie Twojego konta {realmName} poprzez wykonanie następujących czynności:",
+    "button": "Zaktualizuj konto",
+    "footer": "Jeśli nic nie wiesz o tej prośbie administratora, po prostu zignoruj tę wiadomość – nic nie zostanie zmienione."
+  },
+  "welcome": {
+    "subject": "Witamy w FOODMISSION!",
+    "preview": "Witamy w FOODMISSION!",
+    "heading": "Witamy w FOODMISSION!",
+    "greeting": "Cześć{name},",
+    "intro": "Dziękujemy za rejestrację. Twoje konto {realmName} zostało utworzone i jesteś teraz częścią społeczności nauki obywatelskiej FOODMISSION.",
+    "signIn": "Możesz zalogować się w dowolnym momencie, używając adresu {email}.",
+    "button": "Zaczynamy",
+    "footer": "Jeśli ta rejestracja w FOODMISSION nie pochodzi od Ciebie, możesz zignorować tę wiadomość."
+  }
+}

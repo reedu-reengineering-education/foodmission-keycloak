@@ -1,0 +1,59 @@
+{
+  "common": {
+    "linkExpiry": "Denne lenken utløper om {expiration}.",
+    "linkFallback": "Hvis knappen ovenfor ikke fungerer, kan du kopiere og lime inn denne lenken i nettleseren din:"
+  },
+  "requiredActions": {
+    "CONFIGURE_TOTP": "Konfigurer OTP",
+    "TERMS_AND_CONDITIONS": "Vilkår og betingelser",
+    "UPDATE_PASSWORD": "Oppdater passord",
+    "UPDATE_PROFILE": "Oppdater profil",
+    "VERIFY_EMAIL": "Bekreft e-postadresse",
+    "CONFIGURE_RECOVERY_AUTHN_CODES": "Generer gjenopprettingskoder"
+  },
+  "passwordReset": {
+    "subject": "Tilbakestill passord",
+    "preview": "Tilbakestill passordet ditt for {realmName}",
+    "heading": "Tilbakestill passordet ditt",
+    "intro": "Noen har nettopp bedt om å endre påloggingsinformasjonen for {realmName}-kontoen din. Hvis det var deg, klikker du på knappen nedenfor for å tilbakestille den.",
+    "button": "Tilbakestill passord",
+    "footer": "Hvis du ikke vil tilbakestille påloggingsinformasjonen din, kan du se bort fra denne meldingen. Ingenting blir endret."
+  },
+  "emailVerification": {
+    "subject": "Bekreft e-postadressen din",
+    "preview": "Bekreft e-postadressen din for {realmName}",
+    "heading": "Bekreft e-postadressen din",
+    "intro": "Noen har opprettet en {realmName}-konto med denne e-postadressen. Hvis det var deg, klikker du på knappen nedenfor for å bekrefte e-postadressen din.",
+    "button": "Bekreft e-post",
+    "footer": "Hvis du ikke opprettet denne kontoen, kan du se bort fra denne meldingen."
+  },
+  "emailUpdateConfirmation": {
+    "subject": "Bekreft den nye e-postadressen din",
+    "preview": "Bekreft den nye e-postadressen din for {realmName}",
+    "heading": "Bekreft den nye e-postadressen din",
+    "intro": "Klikk på knappen nedenfor for å oppdatere {realmName}-kontoen din med e-postadressen {newEmail}.",
+    "button": "Bekreft e-post",
+    "footer": "Hvis du ikke vil gjennomføre denne endringen, kan du se bort fra denne meldingen. Ingenting blir endret."
+  },
+  "executeActions": {
+    "subject": "Handling kreves for kontoen din",
+    "preview": "Handling kreves for {realmName}-kontoen din",
+    "passwordHeading": "Velg et nytt passord",
+    "passwordIntro": "Administratoren din har bedt deg om å velge et nytt passord for {realmName}-kontoen din. Klikk på knappen nedenfor for å velge et nytt passord.",
+    "passwordButton": "Velg nytt passord",
+    "heading": "Oppdater kontoen din",
+    "intro": "Administratoren din har bedt deg om å oppdatere {realmName}-kontoen din ved å utføre følgende handling(er):",
+    "button": "Oppdater kontoen",
+    "footer": "Hvis du ikke kjenner til at administratoren din har bedt om dette, kan du se bort fra denne meldingen. Ingenting blir endret."
+  },
+  "welcome": {
+    "subject": "Velkommen til FOODMISSION!",
+    "preview": "Velkommen til FOODMISSION!",
+    "heading": "Velkommen til FOODMISSION!",
+    "greeting": "Hei{name},",
+    "intro": "Takk for at du registrerte deg. {realmName}-kontoen din er opprettet, og du er nå en del av FOODMISSIONs borgerforskningsfellesskap.",
+    "signIn": "Du kan logge inn når som helst med {email}.",
+    "button": "Kom i gang",
+    "footer": "Hvis du ikke registrerte deg hos FOODMISSION, kan du se bort fra denne meldingen."
+  }
+}

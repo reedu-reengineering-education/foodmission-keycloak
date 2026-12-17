@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite --config vite.config.ts",
-    "dev:keycloak": "keycloakify start-keycloak --keycloak-version 26",
+    "dev:keycloak": "mvn -B -q -f welcome-email-listener/pom.xml package && keycloakify start-keycloak --keycloak-version 26",
     "build": "vite build",
     "build:keycloak": "npm run build && keycloakify build",
     "storybook": "storybook dev -p 6006",
@@ -24,7 +24,6 @@
   },
   "dependencies": {
     "@fontsource/open-sans": "^5.2.6",
-    "@keycloakify/keycloak-account-ui": "~260700.0.4",
     "@radix-ui/react-checkbox": "^1.3.2",
     "@radix-ui/react-dropdown-menu": "^2.1.15",
     "@radix-ui/react-label": "^2.1.7",
@@ -33,12 +32,12 @@
     "@tailwindcss/vite": "^4.3.3",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
-    "jsx-email": "~2.8.4",
+    "jsx-email": "~3.2.1",
     "keycloakify": "^11.16.4",
     "keycloakify-emails": "^3.6.0",
     "lucide-react": "^0.536.0",
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
     "tailwind-merge": "^3.3.1"
   },
   "devDependencies": {
@@ -54,8 +53,8 @@
     "@testing-library/react": "^16.3.0",
     "@testing-library/user-event": "^14.6.1",
     "@types/node": "^24.2.0",
-    "@types/react": "^18.2.43",
-    "@types/react-dom": "^18.2.17",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
     "@typescript-eslint/eslint-plugin": "^6.14.0",
     "@typescript-eslint/parser": "^6.14.0",
     "@vitejs/plugin-react": "^4.2.1",

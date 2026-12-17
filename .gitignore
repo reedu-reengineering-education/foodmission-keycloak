@@ -9,6 +9,7 @@ pnpm-debug.log*
 dist/
 dist_keycloak/
 build/
+welcome-email-listener/target/
 
 # Environment variables
 .env

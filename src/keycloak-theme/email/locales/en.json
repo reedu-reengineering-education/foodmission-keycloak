@@ -1,0 +1,59 @@
+{
+  "common": {
+    "linkExpiry": "This link will expire within {expiration}.",
+    "linkFallback": "If the button above doesn't work, you can copy and paste this link into your browser:"
+  },
+  "requiredActions": {
+    "CONFIGURE_TOTP": "Configure OTP",
+    "TERMS_AND_CONDITIONS": "Terms and Conditions",
+    "UPDATE_PASSWORD": "Update Password",
+    "UPDATE_PROFILE": "Update Profile",
+    "VERIFY_EMAIL": "Verify Email",
+    "CONFIGURE_RECOVERY_AUTHN_CODES": "Generate Recovery Codes"
+  },
+  "passwordReset": {
+    "subject": "Password Reset",
+    "preview": "Reset your password for {realmName}",
+    "heading": "Reset Your Password",
+    "intro": "Someone just requested to change your {realmName} account's credentials. If this was you, click on the button below to reset them.",
+    "button": "Reset Password",
+    "footer": "If you don't want to reset your credentials, just ignore this message and nothing will be changed."
+  },
+  "emailVerification": {
+    "subject": "Verify your email address",
+    "preview": "Verify your email address for {realmName}",
+    "heading": "Verify Your Email Address",
+    "intro": "Someone has created a {realmName} account with this email address. If this was you, click the button below to verify your email address.",
+    "button": "Verify Email",
+    "footer": "If you didn't create this account, just ignore this message."
+  },
+  "emailUpdateConfirmation": {
+    "subject": "Confirm your new email address",
+    "preview": "Confirm your new email address for {realmName}",
+    "heading": "Confirm Your New Email Address",
+    "intro": "To update your {realmName} account with the email address {newEmail}, click the button below.",
+    "button": "Confirm Email",
+    "footer": "If you don't want to proceed with this change, just ignore this message and nothing will be changed."
+  },
+  "executeActions": {
+    "subject": "Action required for your account",
+    "preview": "Action required for your {realmName} account",
+    "passwordHeading": "Set a New Password",
+    "passwordIntro": "Your administrator has requested that you set a new password for your {realmName} account. Click the button below to choose a new password.",
+    "passwordButton": "Set New Password",
+    "heading": "Update Your Account",
+    "intro": "Your administrator has requested that you update your {realmName} account by performing the following action(s):",
+    "button": "Update Account",
+    "footer": "If you are unaware that your administrator has requested this, just ignore this message and nothing will be changed."
+  },
+  "welcome": {
+    "subject": "Welcome to FOODMISSION!",
+    "preview": "Welcome to FOODMISSION!",
+    "heading": "Welcome to FOODMISSION!",
+    "greeting": "Hi{name},",
+    "intro": "Thanks for signing up. Your {realmName} account has been created, and you are now part of the FOODMISSION citizen science community.",
+    "signIn": "You can sign in at any time with {email}.",
+    "button": "Get Started",
+    "footer": "If you didn't sign up for FOODMISSION, you can ignore this message."
+  }
+}

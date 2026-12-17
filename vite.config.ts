@@ -5,15 +5,49 @@ import { fileURLToPath } from "node:url";
 import { keycloakify } from "keycloakify/vite-plugin";
 import tailwindcss from "@tailwindcss/vite";
 import { buildEmailTheme } from "keycloakify-emails";
+import { readdir, writeFile } from "node:fs/promises";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
+
+// Email languages: one src/keycloak-theme/email/locales/<locale>.json each.
+// Keycloak locale codes (Greek is "el").
+const emailLocales = ["de", "el", "en", "es", "fr", "it", "nl", "no", "pl", "sl"];
+
+/**
+ * keycloakify-emails writes html/<name>.ftl and text/<name>.ftl as
+ * `<#include "./" + locale + "/<name>.ftl">`, which fails (and the email is
+ * not sent) for a user whose locale has no translation, e.g. "cs" or "pt-BR".
+ * Rewrite them to use the language part of the locale and fall back to "en".
+ */
+async function addEmailLocaleFallback(emailThemeDir: string) {
+  const supported = emailLocales.map((l) => `"${l}"`).join(", ");
+  for (const type of ["html", "text"]) {
+    const dir = path.join(emailThemeDir, type);
+    for (const entry of await readdir(dir, { withFileTypes: true })) {
+      if (!entry.isFile() || !entry.name.endsWith(".ftl")) continue;
+      await writeFile(
+        path.join(dir, entry.name),
+        `<#assign emailLang = ("" + locale)?keep_before("_")>` +
+          `<#if [${supported}]?seq_contains(emailLang)>` +
+          `<#include "./" + emailLang + "/${entry.name}">` +
+          `<#else><#include "./en/${entry.name}"></#if>`
+      );
+    }
+  }
+}
 
 // https://vitejs.dev/config/
 export default defineConfig({
   plugins: [
     react(),
     keycloakify({
-      accountThemeImplementation: "Single-Page",
+      accountThemeImplementation: "none",
+      startKeycloakOptions: {
+        // Built by `npm run dev:keycloak` before Keycloak starts.
+        extensionJars: [
+          "./welcome-email-listener/target/foodmission-welcome-email-listener.jar",
+        ],
+      },
       postBuild: async (buildContext) => {
         const { config: loadConfig } = await import("./jsx-email.config.js");
 
@@ -32,10 +66,22 @@ export default defineConfig({
           ),
           themeNames: buildContext.themeNames,
           keycloakifyBuildDirPath: buildContext.keycloakifyBuildDirPath,
-          locales: ["de", "en", "fr", "no", "pl", "es", "nl", "sl", "it", "gr"],
+          locales: emailLocales,
           esbuild: config.esbuild,
           cwd: import.meta.dirname,
         });
+
+        for (const themeName of buildContext.themeNames) {
+          await addEmailLocaleFallback(
+            path.join(
+              buildContext.keycloakifyBuildDirPath,
+              "resources",
+              "theme",
+              themeName,
+              "email"
+            )
+          );
+        }
       },
     }),
     tailwindcss(),

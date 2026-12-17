@@ -10,6 +10,8 @@
 !components.json
 !public/
 !src/
+!welcome-email-listener/pom.xml
+!welcome-email-listener/src/
 src/**/*.stories.tsx
 src/**/__tests__/
 src/test/
