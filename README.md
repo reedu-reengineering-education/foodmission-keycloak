@@ -90,7 +90,7 @@ falls back to Keycloak's plain base template.
 | `executeActions.tsx`            | Admin API `execute-actions-email` / `reset-password-email` (e.g. service account resets a password) |
 | `email-verification.tsx`        | Email verification (only if "Verify email" is enabled)                    |
 | `email-update-confirmation.tsx` | User changes their email address                                          |
-| `welcome.tsx`                   | User registers (sent by the welcome email listener, see below)            |
+| `welcome.tsx`                   | User registers or is created (sent by the welcome email listener, see below) |
 
 Realm setup: set **Realm settings → Themes → Email theme** to
 `keycloakify-foodmission-ui` and configure SMTP under **Realm settings → Email**.
@@ -111,8 +111,10 @@ To add a language, add `<locale>.json`, register it in
 ### Welcome email listener
 
 Keycloak has no built-in welcome email. `welcome-email-listener/` is a small
-event listener provider that sends `welcome.ftl` on the `REGISTER` event
-(self-registration and first login through an identity provider). The Docker
+event listener provider that sends `welcome.ftl` when a user is created: on the
+`REGISTER` event (self-registration and first login through an identity
+provider) and on the admin `CREATE` event for a user (Admin REST API, e.g. a
+service account, or the admin console). The Docker
 image builds it and installs it into `/opt/keycloak/providers/`.
 
 1. Enable it per realm: **Realm settings → Events → Event listeners**, add
