@@ -1,7 +1,7 @@
 # Stage 1: Build the theme JAR from this commit's sources.
 # keycloakify packages the JAR with `mvn clean install`, so the builder needs a JDK and Maven.
 # The JAR is platform-independent, so build it on the native build platform.
-FROM --platform=$BUILDPLATFORM node:22-alpine3.24 AS builder
+FROM --platform=$BUILDPLATFORM node:24-alpine3.24 AS builder
 RUN apk add --no-cache openjdk21-jdk maven
 WORKDIR /app
 COPY package.json package-lock.json ./
