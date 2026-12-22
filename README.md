@@ -38,7 +38,7 @@ Note: Keycloak-specific build scripts will be added in later tasks.
 
 ## Releasing
 
-Releases are tagged `<keycloak-version>-r<revision>`, e.g. `26.8.3-r2`:
+Releases are tagged `<keycloak-version>-r<revision>`, e.g. `26.8.4-r1`:
 
 - `<keycloak-version>` is the Keycloak base image in the [Dockerfile](Dockerfile).
 - `r<revision>` starts at `r1` for every Keycloak version and counts up with each release of that version, e.g. for theme-only changes.
@@ -47,8 +47,8 @@ To release, create a GitHub release with a new tag in that format. Check the Doc
 
 | Tag         | Points to                                      |
 | ----------- | ---------------------------------------------- |
-| `26.8.3-r2` | This release. Never changes; pin to it.        |
-| `26.8.3`    | Latest release for Keycloak 26.8.3             |
+| `26.8.4-r1` | This release. Never changes; pin to it.        |
+| `26.8.4`    | Latest release for Keycloak 26.8.4             |
 | `26.8`      | Latest release for Keycloak 26.8.x             |
 | `latest`    | Latest release                                 |
 | `main`      | Latest commit on `main` (not a release)        |

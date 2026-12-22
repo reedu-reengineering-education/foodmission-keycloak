@@ -17,7 +17,7 @@ RUN mvn -B -q package \
 
 # Stage 2: Final Keycloak image
 # Base image runs as user "keycloak" (uid/gid 2000 since 26.6, was 1000:0 before)
-FROM quay.io/phasetwo/phasetwo-keycloak:26.8.3
+FROM quay.io/phasetwo/phasetwo-keycloak:26.8.4
 COPY --from=builder --chown=keycloak:keycloak \
     /app/dist_keycloak/keycloak-theme-for-kc-all-other-versions.jar \
     /opt/keycloak/providers/kc-foodmission-theme.jar
